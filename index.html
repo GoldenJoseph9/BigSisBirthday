@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Birthday Blessing — For My Sister</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: #0b0a0e;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Segoe UI', 'Georgia', serif;
+            padding: 16px;
+            transition: background 1.5s ease;
+            touch-action: manipulation;
+        }
+
+        body.celebrate {
+            background: #0f0c08;
+        }
+
+        .matrix {
+            background: #14101a;
+            border: 2px solid #2a223a;
+            border-radius: 24px;
+            padding: 30px 24px 28px;
+            max-width: 700px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+            transition: all 0.8s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .matrix.unlocked {
+            border-color: #d4a373;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 80px rgba(212, 163, 115, 0.10), inset 0 0 60px rgba(212, 163, 115, 0.02);
+        }
+
+        .glitch-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            opacity: 0;
+            background: repeating-linear-gradient(0deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(212, 163, 115, 0.015) 2px,
+                    rgba(212, 163, 115, 0.015) 4px);
+            transition: opacity 0.8s ease;
+        }
+
+        .glitch-overlay.active {
+            opacity: 1;
+            animation: glitchScan 4s linear infinite;
+        }
+
+        @keyframes glitchScan {
+            0% {
+                transform: translateY(-100%);
+            }
+            100% {
+                transform: translateY(100%);
+            }
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #2a223a;
+            padding-bottom: 12px;
+            margin-bottom: 22px;
+            font-size: 0.6rem;
+            letter-spacing: 2px;
+            color: #6a5a7a;
+            text-transform: uppercase;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .header .badge {
+            color: #6a5a7a;
+            border: 1px solid #2a223a;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-size: 0.55rem;
+            transition: all 0.6s ease;
+            white-space: nowrap;
+            background: transparent;
+        }
+
+        .header .badge.unlocked {
+            background: #d4a37315;
+            border-color: #d4a373;
+            color: #d4a373;
+            box-shadow: 0 0 30px rgba(212, 163, 115, 0.08);
+            animation: badgePulse 2s ease-in-out infinite;
+        }
+
+        @keyframes badgePulse {
+            0%,
+            100% {
+                opacity: 1;
+                box-shadow: 0 0 30px rgba(212, 163, 115, 0.08);
+            }
+            50% {
+                opacity: 0.7;
+                box-shadow: 0 0 50px rgba(212, 163, 115, 0.15);
+            }
+        }
+
+        .music-control {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #14101a;
+            border: 1px solid #2a223a;
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+            z-index: 100;
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+            touch-action: manipulation;
+            -webkit-touch-callout: none;
+            user-select: none;
+        }
+
+        .music-control:hover {
+            border-color: #d4a373;
+            transform: scale(1.05);
+        }
+
+        .music-control:active {
+            transform: scale(0.92);
+        }
+
+        .music-control.playing {
+            border-color: #d4a373;
+            background: #1a1622;
+            animation: musicPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes musicPulse {
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(212, 163, 115, 0.1);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(212, 163, 115, 0.25);
+            }
+        }
+
+        .music-control .tooltip {
+            position: absolute;
+            bottom: 60px;
+            right: 0;
+            background: #14101a;
+            border: 1px solid #2a223a;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 0.55rem;
+            color: #6a5a7a;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            letter-spacing: 1px;
+        }
+
+        .music-control:hover .tooltip {
+            opacity: 1;
+        }
+
+        .clue {
+            background: #100e16;
+            padding: 18px 18px;
+            margin-bottom: 10px;
+            border-left: 3px solid #2a223a;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            color: #8a7a9a;
+            font-size: 0.92rem;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            user-select: none;
+            touch-action: manipulation;
+            min-height: 60px;
+            -webkit-touch-callout: none;
+            position: relative;
+        }
+
+        .clue:active {
+            transform: scale(0.98);
+            background: #1a1622;
+        }
+
+        .clue .number {
+            font-weight: 700;
+            color: #3a2a4a;
+            font-size: 0.75rem;
+            min-width: 28px;
+            text-align: center;
+            font-feature-settings: "tnum";
+            transition: color 0.4s;
+            flex-shrink: 0;
+        }
+
+        .clue .icon {
+            font-size: 1.3rem;
+            width: 34px;
+            text-align: center;
+            opacity: 0.5;
+            transition: all 0.4s;
+            flex-shrink: 0;
+        }
+
+        .clue .text {
+            flex: 1;
+            line-height: 1.4;
+        }
+
+        .clue.revealed {
+            border-left-color: #d4a373;
+            background: #1a1622;
+            color: #e8dccc;
+        }
+
+        .clue.revealed .icon {
+            opacity: 1;
+        }
+
+        .clue.revealed .number {
+            color: #d4a373;
+        }
+
+        .matrix.unlocked .clue {
+            border-left-color: #d4a37344;
+        }
+
+        .matrix.unlocked .clue.revealed {
+            border-left-color: #d4a373;
+            background: #1e1a28;
+        }
+
+        .progress-wrap {
+            margin: 20px 0 16px;
+            height: 4px;
+            background: #1a1622;
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #d4a373, #b8895a);
+            border-radius: 4px;
+            transition: width 0.8s ease;
+        }
+
+        .matrix.unlocked .progress-bar {
+            background: linear-gradient(90deg, #d4a373, #e8c9a0, #d4a373);
+            background-size: 200% 100%;
+            animation: shimmer 2s linear infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -200% 0;
+            }
+            100% {
+                background-position: 200% 0;
+            }
+        }
+
+        .output {
+            margin-top: 20px;
+            padding: 20px 18px;
+            border-radius: 12px;
+            background: #100e16;
+            border: 1px solid #1a1622;
+            min-height: 110px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #7a6a8a;
+            font-size: 0.9rem;
+            line-height: 1.7;
+            transition: all 0.6s ease;
+            flex-direction: column;
+            touch-action: manipulation;
+        }
+
+        .output.active {
+            border-color: #d4a37333;
+            color: #d8ccbc;
+        }
+
+        .matrix.unlocked .output {
+            border-color: #d4a37344;
+            background: #14101e;
+        }
+
+        .output .gold {
+            color: #d4a373;
+            font-weight: 600;
+        }
+
+        .output .sub {
+            font-size: 0.75rem;
+            color: #5a4a6a;
+            margin-top: 6px;
+        }
+
+        .scripture {
+            font-style: italic;
+            color: #c8b8a0;
+            font-size: 0.9rem;
+            line-height: 1.8;
+            padding: 6px 0;
+        }
+
+        .scripture .ref {
+            display: block;
+            font-size: 0.65rem;
+            color: #6a5a4a;
+            margin-top: 4px;
+            font-style: normal;
+            letter-spacing: 1px;
+        }
+
+        .blessing {
+            font-size: 1.05rem;
+            color: #e8dccc;
+            line-height: 1.8;
+        }
+
+        .blessing .highlight {
+            color: #d4a373;
+        }
+
+        .personal-note {
+            font-size: 0.85rem;
+            color: #b0a0b0;
+            margin-top: 8px;
+            border-top: 1px solid #1a1622;
+            padding-top: 12px;
+            line-height: 1.8;
+        }
+
+        .video-container {
+            margin-top: 20px;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #0a080e;
+            border: 1px solid #2a223a;
+            opacity: 0;
+            max-height: 0;
+            transition: all 1s ease;
+            width: 100%;
+            position: relative;
+        }
+
+        .video-container.show {
+            opacity: 1;
+            max-height: 800px;
+            border-color: #d4a37344;
+            padding: 4px;
+        }
+
+        .video-container video {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 12px;
+            background: #0a080e;
+        }
+
+        .video-container .video-label {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(10, 8, 14, 0.85);
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.55rem;
+            color: #d4a373;
+            letter-spacing: 2px;
+            border: 1px solid #d4a37333;
+            backdrop-filter: blur(8px);
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .video-container .video-label span {
+            animation: labelPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes labelPulse {
+            0%,
+            100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .final-audio-indicator {
+            margin-top: 12px;
+            padding: 10px 16px;
+            border-radius: 12px;
+            background: #0a080e;
+            border: 1px solid #d4a37322;
+            color: #6a5a7a;
+            font-size: 0.7rem;
+            text-align: center;
+            opacity: 0;
+            max-height: 0;
+            transition: all 0.8s ease;
+            overflow: hidden;
+            letter-spacing: 1px;
+        }
+
+        .final-audio-indicator.show {
+            opacity: 1;
+            max-height: 100px;
+            border-color: #d4a37344;
+            padding: 12px 16px;
+        }
+
+        .final-audio-indicator .pulse {
+            animation: labelPulse 2s ease-in-out infinite;
+        }
+
+        .secret-zone {
+            margin-top: 16px;
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            opacity: 0.35;
+            transition: opacity 0.5s;
+            font-size: 0.65rem;
+            color: #2a223a;
+            letter-spacing: 2px;
+            flex-wrap: wrap;
+        }
+
+        .secret-zone:active {
+            opacity: 0.7;
+        }
+
+        .secret-zone span {
+            cursor: pointer;
+            padding: 8px 14px;
+            border-radius: 20px;
+            border: 1px solid transparent;
+            transition: all 0.3s;
+            touch-action: manipulation;
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            -webkit-touch-callout: none;
+        }
+
+        .secret-zone span:active {
+            border-color: #2a223a;
+            color: #6a5a7a;
+            transform: scale(0.96);
+        }
+
+        .secret-zone span.active {
+            color: #d4a373;
+            border-color: #d4a37333;
+        }
+
+        .matrix.unlocked .secret-zone {
+            opacity: 0.6;
+        }
+
+        .footer {
+            margin-top: 20px;
+            font-size: 0.55rem;
+            color: #1a1622;
+            text-align: center;
+            letter-spacing: 2px;
+            border-top: 1px solid #14101a;
+            padding-top: 16px;
+            transition: all 0.6s ease;
+        }
+
+        .footer.reveal {
+            color: #d4a37388;
+            border-top-color: #d4a37311;
+        }
+
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            overflow: hidden;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 2px;
+            opacity: 0;
+            animation: confettiFall linear forwards;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                opacity: 1;
+                transform: translateY(-10px) rotate(0deg) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(110vh) rotate(720deg) scale(0.3);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .matrix {
+                padding: 20px 14px;
+                border-radius: 18px;
+            }
+            .clue {
+                padding: 16px 14px;
+                font-size: 0.85rem;
+                min-height: 54px;
+                gap: 12px;
+            }
+            .clue .icon {
+                font-size: 1.1rem;
+                width: 28px;
+            }
+            .clue .number {
+                font-size: 0.7rem;
+                min-width: 22px;
+            }
+            .output {
+                font-size: 0.85rem;
+                padding: 16px 14px;
+                min-height: 90px;
+            }
+            .secret-zone {
+                gap: 10px;
+                font-size: 0.6rem;
+            }
+            .secret-zone span {
+                padding: 6px 10px;
+                min-height: 34px;
+            }
+            .header {
+                font-size: 0.55rem;
+            }
+            .scripture {
+                font-size: 0.85rem;
+            }
+            .blessing {
+                font-size: 0.95rem;
+            }
+            .music-control {
+                bottom: 16px;
+                right: 16px;
+                width: 42px;
+                height: 42px;
+                font-size: 1rem;
+            }
+            .video-container .video-label {
+                font-size: 0.45rem;
+                padding: 3px 10px;
+                top: 8px;
+                left: 8px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .clue .text {
+                font-size: 0.8rem;
+            }
+            .clue .icon {
+                font-size: 1rem;
+                width: 24px;
+            }
+            .output {
+                font-size: 0.78rem;
+                min-height: 80px;
+                padding: 14px 12px;
+            }
+        }
+
+        @supports (padding: max(0px)) {
+            body {
+                padding-left: max(16px, env(safe-area-inset-left));
+                padding-right: max(16px, env(safe-area-inset-right));
+                padding-top: max(16px, env(safe-area-inset-top));
+                padding-bottom: max(16px, env(safe-area-inset-bottom));
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CONFETTI -->
+    <div class="confetti-container" id="confettiContainer"></div>
+
+    <!-- MUSIC CONTROL -->
+    <div class="music-control" id="musicControl">
+        <span id="musicIcon">🔇</span>
+        <span class="tooltip" id="musicTooltip">Tap to play</span>
+    </div>
+
+    <!-- MAIN CARD -->
+    <div class="matrix" id="matrix">
+
+        <div class="glitch-overlay" id="glitchOverlay"></div>
+
+        <div class="header">
+            <span>◆ FOR MY SISTER <span style="color:#2a223a;font-weight:300;">v3.3</span></span>
+            <span class="badge" id="statusBadge">🔒 LOCKED</span>
+        </div>
+
+        <div class="clue" data-index="0">
+            <span class="number">01</span>
+            <span class="icon">🌅</span>
+            <span class="text">She was there before I knew my own name.</span>
+        </div>
+
+        <div class="clue" data-index="1">
+            <span class="number">02</span>
+            <span class="icon">🛡️</span>
+            <span class="text">She shielded me when the world was too loud.</span>
+        </div>
+
+        <div class="clue" data-index="2">
+            <span class="number">03</span>
+            <span class="icon">🕯️</span>
+            <span class="text">She lit the path when I couldn't see.</span>
+        </div>
+
+        <div class="clue" data-index="3">
+            <span class="number">04</span>
+            <span class="icon">🙏</span>
+            <span class="text">She prayed for me when I didn't know how.</span>
+        </div>
+
+        <div class="clue" data-index="4">
+            <span class="number">05</span>
+            <span class="icon">❤️</span>
+            <span class="text">She loved me when I was hard to love.</span>
+        </div>
+
+        <div class="progress-wrap">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div class="output" id="output">
+            <span>▶ Tap each clue <span style="color:#3a2a4a;">in order</span>.<br />A blessing for my sister.</span>
+        </div>
+
+        <!-- VIDEO CONTAINER -->
+        <div class="video-container" id="videoContainer">
+            <div class="video-label"><span>✦ for you ✦</span></div>
+            <video id="sisterVideo" controls playsinline preload="metadata">
+                <source src="" type="video/mp4" />
+                Your browser doesn't support video.
+            </video>
+        </div>
+
+        <!-- FINAL AUDIO INDICATOR -->
+        <div class="final-audio-indicator" id="finalAudioIndicator">
+            <span class="pulse">✦ one last word ✦</span>
+        </div>
+
+        <div class="secret-zone" id="secretZone">
+            <span id="secret1">[ thank you ]</span>
+            <span id="secret2">[ I see you ]</span>
+            <span id="secret3">[ I love you ]</span>
+        </div>
+
+        <div class="footer" id="footer">
+            v3.3 · for the one who made me who I am · 🎵
+        </div>
+    </div>
+
+    <script>
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        //  BIRTHDAY BLESSING — FOR MY SISTER
+        //  Flow: Background music → Video (3s delay) → Final audio (auto)
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+        (function() {
+            // ── DOM refs ──
+            const clues = document.querySelectorAll('.clue');
+            const output = document.getElementById('output');
+            const progress = document.getElementById('progressBar');
+            const badge = document.getElementById('statusBadge');
+            const matrix = document.getElementById('matrix');
+            const footer = document.getElementById('footer');
+            const glitch = document.getElementById('glitchOverlay');
+            const confettiContainer = document.getElementById('confettiContainer');
+            const videoContainer = document.getElementById('videoContainer');
+            const videoElement = document.getElementById('sisterVideo');
+            const finalAudioIndicator = document.getElementById('finalAudioIndicator');
+
+            const secret1 = document.getElementById('secret1');
+            const secret2 = document.getElementById('secret2');
+            const secret3 = document.getElementById('secret3');
+
+            const musicControl = document.getElementById('musicControl');
+            const musicIcon = document.getElementById('musicIcon');
+            const musicTooltip = document.getElementById('musicTooltip');
+
+            let clickCount = 0;
+            const totalClues = clues.length;
+            let isUnlocked = false;
+            let longPressTimer = null;
+            let videoShown = false;
+            let finalAudioPlayed = false;
+            let backgroundMusicStopped = false;
+            let videoPlayAttempted = false;
+
+            // ── YOUR FILES ──
+            const VIDEO_URL = "lv_7641357022453107986_20260624133145~2.mp4";
+            const MUSIC_URL = "background-music.mp3";
+            const FINAL_AUDIO_URL = "David_Jones_David_-_Eze_yoyo_CeeNaija.com_.mp3";
+
+            // ── NAMES ──
+            const SISTER_NAME = "Your Sister's Name"; // <-- CHANGE THIS
+            const YOUR_NAME = "Your Name"; // <-- CHANGE THIS
+
+            // ── Audio elements ──
+            let bgAudio = null;
+            let finalAudio = null;
+            let isBgPlaying = false;
+            let bgInitialized = false;
+
+            // ── Messages ──
+            const messages = [{
+                title: '🌅 "She was there before I knew my own name."',
+                body: 'Proverbs 17:17 — "A friend loves at all times, and a sister is born for a time of adversity."',
+                sub: 'You\'ve been my anchor before I even knew I needed one.',
+                blessing: 'May you always know how deeply you are loved.'
+            }, {
+                title: '🛡️ "She shielded me when the world was too loud."',
+                body: 'Psalm 91:4 — "He will cover you with his feathers, and under his wings you will find refuge."',
+                sub: 'You were God\'s hands when I needed shelter.',
+                blessing: 'May you always find rest, even in the storms.'
+            }, {
+                title: '🕯️ "She lit the path when I couldn\'t see."',
+                body: 'Psalm 119:105 — "Your word is a lamp for my feet, a light on my path."',
+                sub: 'You showed me the way when I was lost in the dark.',
+                blessing: 'May your own path always be bright and clear.'
+            }, {
+                title: '🙏 "She prayed for me when I didn\'t know how."',
+                body: 'James 5:16 — "The prayer of a righteous person is powerful and effective."',
+                sub: 'Your prayers carried me when I couldn\'t carry myself.',
+                blessing: 'May your own prayers be answered in ways that leave you in awe.'
+            }, {
+                title: '❤️ "She loved me when I was hard to love."',
+                body: '1 Corinthians 13:7 — "Love bears all things, believes all things, hopes all things, endures all things."',
+                sub: 'You never gave up on me. Even when I gave up on myself.',
+                blessing: 'May you always be loved the way you have loved me.',
+                final: true
+            }];
+
+            // ── FINAL REVELATION ──
+            const finalMessage = `
+                <span style="font-size:1.3rem;font-weight:300;color:#d4a373;">
+                    ✦ A Birthday Blessing for My Sister ✦
+                </span>
+                <br /><br />
+                <span class="scripture">
+                    "Her children arise and call her blessed;<br />
+                    her husband also, and he praises her:<br />
+                    'Many women do noble things, but you surpass them all.'"
+                    <span class="ref">— Proverbs 31:28-29</span>
+                </span>
+                <br />
+                <span class="blessing">
+                    <span class="highlight">${SISTER_NAME}</span>, you are not just my sister.<br />
+                    You are a <span class="highlight">shield</span>, a <span class="highlight">light</span>, and a <span class="highlight">prayer</span> in human form.<br />
+                    A <span class="highlight">gift</span> I never deserved — but I will always be grateful for.
+                </span>
+                <br />
+                <span class="personal-note">
+                    Thank you for every late-night talk.<br />
+                    For every time you stood up for me.<br />
+                    For every prayer you whispered when I wasn't listening.<br />
+                    For every time you loved me when I was impossible.<br /><br />
+                    I don't say it enough — but <span style="color:#d4a373;">I see you</span>.<br />
+                    I see your strength. I see your sacrifice. I see your heart.<br /><br />
+                    <span style="font-size:1rem;color:#d4a373;">
+                        You are one of the greatest gifts God ever gave me.
+                    </span>
+                    <br /><br />
+                    <span style="font-size:0.75rem;color:#8a7a6a;">
+                        — Your little brother, ${YOUR_NAME}
+                    </span>
+                </span>
+                <span style="font-size:0.55rem;color:#3a2a4a;display:block;margin-top:12px;letter-spacing:2px;">
+                    ✦ may this year return to you everything you've given ✦
+                </span>
+            `;
+
+            // ── Render ──
+            function renderMessage(index) {
+                const msg = messages[index];
+                if (!msg) return;
+                if (msg.final || index === 4) {
+                    output.innerHTML = finalMessage;
+                    output.classList.add('active');
+                    return;
+                }
+                output.innerHTML = `
+                    <span style="font-size:1rem;color:#b0a0b0;">${msg.title}</span>
+                    <br />
+                    <span style="font-size:0.85rem;color:#c8b8a0;font-style:italic;">${msg.body}</span>
+                    <span class="sub">${msg.sub}</span>
+                    <span style="font-size:0.75rem;color:#d4a373bb;display:block;margin-top:6px;">✦ ${msg.blessing}</span>
+                `;
+                output.classList.add('active');
+            }
+
+            // ── Confetti ──
+            function fireConfetti(count = 80) {
+                const colors = ['#d4a373', '#b8895a', '#e8c9a0', '#d4a373', '#c9a87c', '#f0dcc0', '#a08060'];
+                for (let i = 0; i < count; i++) {
+                    const el = document.createElement('div');
+                    el.className = 'confetti';
+                    el.style.left = Math.random() * 100 + '%';
+                    el.style.top = '-10px';
+                    el.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    el.style.width = (Math.random() * 6 + 4) + 'px';
+                    el.style.height = (Math.random() * 6 + 4) + 'px';
+                    el.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                    el.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    el.style.animationDelay = (Math.random() * 1.5) + 's';
+                    confettiContainer.appendChild(el);
+                    setTimeout(() => el.remove(), 4000);
+                }
+            }
+
+            // ── STOP BACKGROUND MUSIC ──
+            function stopBackgroundMusic() {
+                if (bgAudio && isBgPlaying) {
+                    bgAudio.pause();
+                    isBgPlaying = false;
+                    musicIcon.textContent = '🔇';
+                    musicControl.classList.remove('playing');
+                    musicTooltip.textContent = 'Music stopped';
+                    backgroundMusicStopped = true;
+                }
+            }
+
+            // ── PLAY FINAL AUDIO (auto) ──
+            function playFinalAudio() {
+                if (finalAudioPlayed) return;
+                finalAudioPlayed = true;
+
+                finalAudioIndicator.innerHTML = `
+                    <span class="pulse" style="color:#d4a373;">✦ playing final song ✦</span>
+                    <br />
+                    <span style="font-size:0.6rem;color:#4a3a4a;">Eze yoyo — David Jones David</span>
+                `;
+                finalAudioIndicator.classList.add('show');
+
+                finalAudio = new Audio(FINAL_AUDIO_URL);
+                finalAudio.volume = 0.8;
+                finalAudio.load();
+
+                finalAudio.play().then(() => {
+                    finalAudioIndicator.innerHTML = `
+                        <span style="color:#d4a373;">✦ playing ✦</span>
+                        <br />
+                        <span style="font-size:0.6rem;color:#4a3a4a;">Eze yoyo — David Jones David</span>
+                    `;
+                }).catch(() => {
+                    // If auto-play fails, show tap to play
+                    finalAudioIndicator.innerHTML = `
+                        <span style="color:#d4a373;">✦ tap to play ✦</span>
+                        <br />
+                        <span style="font-size:0.6rem;color:#6a5a6a;">Eze yoyo — David Jones David</span>
+                    `;
+                    finalAudioIndicator.style.cursor = 'pointer';
+                    finalAudioIndicator.addEventListener('click', function() {
+                        if (finalAudio) {
+                            finalAudio.play().catch(() => {});
+                        }
+                    });
+                });
+
+                finalAudio.addEventListener('ended', function() {
+                    finalAudioIndicator.innerHTML = `
+                        <span style="color:#d4a373;">✦ The End ✦</span>
+                        <br />
+                        <span style="font-size:0.6rem;color:#4a3a4a;">Thank you for everything, sis.</span>
+                    `;
+                });
+            }
+
+            // ── SHOW VIDEO (with 3-second delay, then auto-play) ──
+            function showVideo() {
+                if (videoShown) return;
+                videoShown = true;
+
+                // STOP background music
+                stopBackgroundMusic();
+
+                videoElement.src = VIDEO_URL;
+                videoElement.load();
+
+                videoContainer.classList.add('show');
+
+                // ── 3-SECOND DELAY BEFORE VIDEO AUTO-PLAYS ──
+                setTimeout(function() {
+                    videoElement.play().then(() => {
+                        videoPlayAttempted = true;
+                        console.log('🎬 Video started playing');
+                    }).catch(function(err) {
+                        console.log('Video autoplay failed:', err);
+                        // If autoplay fails, show tap to play
+                        videoElement.controls = true;
+                    });
+                }, 3000); // <-- 3 SECOND DELAY
+
+                // ── When video ends → auto-play final audio ──
+                videoElement.addEventListener('ended', function() {
+                    setTimeout(function() {
+                        playFinalAudio();
+                    }, 500);
+                });
+
+                // If video fails to load or errors, still play final audio
+                videoElement.addEventListener('error', function() {
+                    setTimeout(function() {
+                        playFinalAudio();
+                    }, 1000);
+                });
+            }
+
+            // ── BACKGROUND AUDIO ──
+            function initBackgroundAudio() {
+                if (bgInitialized) return;
+                bgInitialized = true;
+
+                bgAudio = new Audio(MUSIC_URL);
+                bgAudio.loop = true;
+                bgAudio.volume = 0.3;
+                bgAudio.load();
+
+                bgAudio.play().then(() => {
+                    isBgPlaying = true;
+                    musicIcon.textContent = '🔊';
+                    musicControl.classList.add('playing');
+                    musicTooltip.textContent = 'Tap to pause';
+                }).catch(() => {
+                    isBgPlaying = false;
+                    musicIcon.textContent = '🔇';
+                    musicTooltip.textContent = 'Tap to play';
+                });
+            }
+
+            // ── Toggle music ──
+            function toggleMusic() {
+                if (backgroundMusicStopped) {
+                    musicTooltip.textContent = 'Music ended';
+                    return;
+                }
+
+                if (!bgInitialized) {
+                    initBackgroundAudio();
+                    return;
+                }
+
+                if (isBgPlaying) {
+                    bgAudio.pause();
+                    isBgPlaying = false;
+                    musicIcon.textContent = '🔇';
+                    musicControl.classList.remove('playing');
+                    musicTooltip.textContent = 'Tap to play';
+                } else {
+                    bgAudio.play().then(() => {
+                        isBgPlaying = true;
+                        musicIcon.textContent = '🔊';
+                        musicControl.classList.add('playing');
+                        musicTooltip.textContent = 'Tap to pause';
+                    }).catch(() => {});
+                }
+            }
+
+            // ── Music control ──
+            musicControl.addEventListener('click', toggleMusic);
+            musicControl.addEventListener('touchend', function(e) {
+                e.preventDefault();
+                toggleMusic();
+            });
+
+            // ── Try to start audio on first clue tap ──
+            function tryStartAudio() {
+                if (!bgInitialized) {
+                    initBackgroundAudio();
+                }
+            }
+
+            // ── UNLOCK ──
+            function unlockSystem() {
+                if (isUnlocked) return;
+                isUnlocked = true;
+
+                badge.textContent = '🙏 BLESSED';
+                badge.className = 'badge unlocked';
+
+                matrix.classList.add('unlocked');
+                footer.classList.add('reveal');
+                footer.textContent = '✦ for my sister · forever grateful ✦';
+
+                glitch.classList.add('active');
+                document.body.classList.add('celebrate');
+
+                progress.style.width = '100%';
+
+                output.innerHTML = finalMessage;
+                output.classList.add('active');
+
+                fireConfetti(120);
+                setTimeout(() => fireConfetti(80), 600);
+                setTimeout(() => fireConfetti(50), 1400);
+
+                if (navigator.vibrate) {
+                    navigator.vibrate([50, 80, 50, 80, 100]);
+                }
+
+                console.log('%c🙏 A BLESSING FOR MY SISTER 🙏', 'font-size:24px;color:#d4a373;font-weight:bold;');
+                console.log('%cThank you for everything.', 'font-size:14px;color:#c8b8a0;');
+                console.log('%c🎬 Video will appear below shortly.', 'font-size:12px;color:#6a5a7a;');
+                console.log('%c⏳ Video will auto-play after 3 seconds.', 'font-size:12px;color:#6a5a7a;');
+
+                if (!bgInitialized) {
+                    initBackgroundAudio();
+                } else if (!isBgPlaying && !backgroundMusicStopped) {
+                    bgAudio.play().then(() => {
+                        isBgPlaying = true;
+                        musicIcon.textContent = '🔊';
+                        musicControl.classList.add('playing');
+                        musicTooltip.textContent = 'Tap to pause';
+                    }).catch(() => {});
+                }
+
+                // Show video after a short delay
+                setTimeout(() => {
+                    showVideo();
+                }, 600);
+            }
+
+            // ── Clue handler ──
+            clues.forEach((clue, index) => {
+                clue.addEventListener('click', function(e) {
+                    e.preventDefault();
+
+                    tryStartAudio();
+
+                    if (isUnlocked) {
+                        renderMessage(index);
+                        this.style.borderLeftColor = '#d4a373';
+                        setTimeout(() => {
+                            if (this.classList.contains('revealed')) {
+                                this.style.borderLeftColor = '#d4a373';
+                            } else {
+                                this.style.borderLeftColor = '#2a223a';
+                            }
+                        }, 400);
+                        if (navigator.vibrate) navigator.vibrate(15);
+                        return;
+                    }
+
+                    if (this.classList.contains('revealed')) return;
+                    if (clickCount !== index) {
+                        output.innerHTML = `
+                            <span style="color:#b06060;">
+                                ⚡ Start from 01.<br />
+                                <span style="font-size:0.75rem;color:#6a5a6a;">
+                                    Each one is a memory worth honoring.
+                                </span>
+                            </span>
+                        `;
+                        this.style.transform = 'translateX(6px)';
+                        setTimeout(() => this.style.transform = '', 200);
+                        if (navigator.vibrate) navigator.vibrate(30);
+                        return;
+                    }
+
+                    this.classList.add('revealed');
+                    clickCount++;
+
+                    const percent = (clickCount / totalClues) * 100;
+                    progress.style.width = percent + '%';
+                    badge.textContent = `🔒 ${clickCount}/${totalClues}`;
+
+                    if (navigator.vibrate) navigator.vibrate(20);
+
+                    if (clickCount === totalClues) {
+                        unlockSystem();
+                    } else {
+                        renderMessage(clickCount - 1);
+                    }
+                });
+
+                clue.addEventListener('touchstart', function() {
+                    longPressTimer = setTimeout(() => {
+                        if (!isUnlocked && !this.classList.contains('revealed')) {
+                            output.innerHTML = `
+                                <span style="color:#8a7a8a;font-size:0.9rem;">
+                                    ✋ Take your time.
+                                </span>
+                                <br />
+                                <span style="font-size:0.75rem;color:#4a3a4a;">
+                                    Tap 01 → 05. Each one is a piece of her story.
+                                </span>
+                            `;
+                            this.style.borderLeftColor = '#d4a37344';
+                            setTimeout(() => this.style.borderLeftColor = '', 600);
+                            if (navigator.vibrate) navigator.vibrate(40);
+                        }
+                    }, 800);
+                });
+
+                clue.addEventListener('touchend', () => clearTimeout(longPressTimer));
+                clue.addEventListener('touchmove', () => clearTimeout(longPressTimer));
+            });
+
+            // ── Keyboard shortcuts ──
+            document.addEventListener('keydown', function(e) {
+                if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+                    e.preventDefault();
+                    if (isUnlocked) {
+                        output.innerHTML = `
+                            <span style="color:#d4a373;font-size:1rem;">
+                                ⌘ + K — you found a shortcut.
+                            </span>
+                            <br />
+                            <span style="font-size:0.8rem;color:#6a5a7a;">
+                                But there's no shortcut to gratitude.<br />
+                                Just tap the clues and remember.
+                            </span>
+                        `;
+                    } else {
+                        output.innerHTML = `
+                            <span style="color:#8a7a8a;font-size:0.9rem;">
+                                ⌘ + K — shortcut.
+                            </span>
+                            <br />
+                            <span style="font-size:0.75rem;color:#4a3a4a;">
+                                Tap 01 → 05. She's worth the time.
+                            </span>
+                        `;
+                    }
+                }
+
+                if (e.key === ' ' && e.target === document.body) {
+                    e.preventDefault();
+                    toggleMusic();
+                }
+            });
+
+            // ── Secret buttons ──
+            const secretMessages = [
+                `Thank you for every sacrifice you made that I'll never know about.`,
+                `I see the weight you carry — and I'm proud of you.`,
+                `You are more than enough. You always have been.`
+            ];
+
+            [secret1, secret2, secret3].forEach((el, idx) => {
+                el.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    if (isUnlocked) {
+                        output.innerHTML = `
+                            <span style="color:#d4a373;font-size:0.95rem;">
+                                ${secretMessages[idx]}
+                            </span>
+                            <span style="font-size:0.6rem;color:#3a2a4a;display:block;margin-top:6px;">
+                                — from your brother, always —
+                            </span>
+                        `;
+                        this.classList.add('active');
+                        setTimeout(() => this.classList.remove('active'), 2000);
+                        if (navigator.vibrate) navigator.vibrate(20);
+                    } else {
+                        output.innerHTML = `
+                            <span style="color:#6a5a7a;font-size:0.85rem;">
+                                🙏 These words unlock after the clues.<br />
+                                <span style="font-size:0.65rem;color:#4a3a4a;">
+                                    Tap 01 → 05 first.
+                                </span>
+                            </span>
+                        `;
+                    }
+                });
+            });
+
+            // ── Long press on output ──
+            let outputLongPress = null;
+            output.addEventListener('touchstart', function() {
+                outputLongPress = setTimeout(() => {
+                    if (isUnlocked) {
+                        this.innerHTML = `
+                            <span style="color:#d4a373;font-size:1rem;">
+                                😌 You keep coming back.
+                            </span>
+                            <br />
+                            <span style="font-size:0.85rem;color:#b0a0b0;">
+                                That's what sisters do — they stay.<br />
+                                This blessing stays too.
+                            </span>
+                            <span style="font-size:0.55rem;color:#3a2a4a;display:block;margin-top:6px;">
+                                — always for you, ${SISTER_NAME} —
+                            </span>
+                        `;
+                        if (navigator.vibrate) navigator.vibrate(30);
+                    } else {
+                        this.innerHTML = `
+                            <span style="color:#6a5a7a;">
+                                🕯️ The blessing waits.<br />
+                                <span style="font-size:0.7rem;color:#4a3a4a;">
+                                    Tap 01 → 05. She's worth it.
+                                </span>
+                            </span>
+                        `;
+                    }
+                }, 800);
+            });
+
+            output.addEventListener('touchend', () => clearTimeout(outputLongPress));
+            output.addEventListener('touchmove', () => clearTimeout(outputLongPress));
+
+            // ── Click progress bar ──
+            document.querySelector('.progress-wrap').addEventListener('click', function() {
+                if (isUnlocked) {
+                    output.innerHTML = `
+                        <span style="color:#d4a373;font-size:0.95rem;">
+                            📊 Progress: 100% — you read her story.
+                        </span>
+                        <br />
+                        <span style="font-size:0.65rem;color:#4a3a4a;">
+                            Now go and tell her you love her.
+                        </span>
+                    `;
+                } else {
+                    output.innerHTML = `
+                        <span style="color:#6a5a7a;font-size:0.85rem;">
+                            📊 Progress: ${Math.round((clickCount / totalClues) * 100)}%<br />
+                            <span style="font-size:0.65rem;color:#4a3a4a;">
+                                Tap 01 → 05. She's waiting.
+                            </span>
+                        </span>
+                    `;
+                }
+            });
+
+            console.log('%c🕯️ A Birthday Blessing for My Sister', 'font-size:18px;color:#d4a373;');
+            console.log('%cThank you for everything.', 'font-size:14px;color:#c8b8a0;');
+            console.log('%c🎵 Background music → Video (3s delay) → Final audio (auto)', 'font-size:12px;color:#6a5a7a;');
+            console.log('%c⏳ Video auto-plays after 3 seconds.', 'font-size:12px;color:#6a5a7a;');
+            console.log('%c🎬 Video: lv_7641357022453107986_20260624133145~2.mp4', 'font-size:12px;color:#6a5a7a;');
+            console.log('%c🎵 Final: David_Jones_David_-_Eze_yoyo_CeeNaija.com_.mp3', 'font-size:12px;color:#6a5a7a;');
+
+        })();
+    </script>
+
+</body>
+</html>
